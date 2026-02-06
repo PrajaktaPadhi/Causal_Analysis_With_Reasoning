@@ -1,0 +1,9 @@
+Query Id,Query,Query Category,System Output,Remarks
+Q001,Why do customers escalate to a manager in support conversations?,causal_single,"[To be filled by system run]","Initial query about escalation"
+Q002,What conversational factors lead to refund requests?,causal_single,"[To be filled by system run]","Initial query about refunds"
+Q003,Why do escalations happen when the customer mentions previous agents?,follow_up,"[To be filled by system run]","Follow-up after Q001"
+Q004,Which of those factors appears most often in the corpus?,follow_up,"[To be filled by system run]","Follow-up depending on prior factors"
+Q005,Show me evidence from a specific call where the agent denied a refund.,drill_down,"[To be filled by system run]","Evidence-focused follow-up"
+Q006,What patterns in agent responses tend to reduce escalation?,causal_single,"[To be filled by system run]","Mitigating factors"
+Q007,How do repeated complaints about wait time relate to escalation?,causal_single,"[To be filled by system run]","Temporal pattern"
+Q008,For the refund outcome, what did the agent do before approving?,follow_up,"[To be filled by system run]","Follow-up on refund flow"

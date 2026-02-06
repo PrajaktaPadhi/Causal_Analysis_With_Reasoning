@@ -1,0 +1,41 @@
+# Causal Analysis and Interactive Reasoning over Conversational Data
+
+# Paths (relative to project root or absolute)
+data:
+  # Primary dataset: data/Conversational_Transcript_Dataset.json (transcripts + intent as outcome)
+  transcript_dataset_path: "data/Conversational_Transcript_Dataset.json"
+  corpus_dir: "data/corpus"           # additional conversation JSON/JSONL files
+  labels_path: "data/outcome_labels.csv"  # optional: conversation_id -> outcome_event (overrides intent for corpus_dir)
+  output_dir: "outputs"
+  cache_dir: "cache"
+
+# Retrieval (evidence / call ID retrieval)
+retrieval:
+  model_name: "sentence-transformers/all-MiniLM-L6-v2"
+  index_type: "faiss"                 # faiss | exact
+  top_k_conversations: 20             # max conversations to retrieve per query
+  top_k_spans: 50                     # max dialogue spans (evidence) to retrieve
+  min_span_length: 10                 # min characters per span
+  max_span_length: 512                # max characters per span (for embedding)
+
+# Causal explanation (generation)
+explanation:
+  model_name: "google/flan-t5-base"   # or "google/flan-t5-large" for better quality
+  max_input_length: 2048
+  max_output_length: 512
+  evidence_first: true                # always condition on retrieved evidence only
+  temperature: 0.3
+  # Optional: use OpenAI for generation (set use_openai: true and OPENAI_API_KEY)
+  use_openai: false
+
+# Multi-turn context
+context:
+  max_turns: 10
+  max_context_tokens: 4096
+  include_evidence_in_context: true
+  include_factors_in_context: true
+
+# Evaluation
+evaluation:
+  id_recall_at_k: [1, 5, 10, 20]
+  faithfulness_ngram_window: 3
